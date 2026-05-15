@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive regular expression generator. Type text, generate and test regex in real-time.">
+  <title>RegexFocus — Regular Expression Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="noise-overlay"></div>
+
+  <header class="app-header">
+    <div class="logo-group">
+      <img src="assets/logo.svg" alt="RegexFocus Logo" class="app-logo">
+      <span class="logo-symbol">/</span><span class="logo-text">RegexFocus</span><span class="logo-symbol">/</span>
+    </div>
+    <p class="tagline">build · test · master</p>
+  </header>
+
+  <main class="workspace">
+    <!-- Left column: Input & Controls -->
+    <section class="panel panel--input" aria-label="Regular expression input">
+      <div class="panel-header">
+        <span class="panel-label">01 — Expression</span>
+        <div class="status-dot" id="statusDot" title="Status"></div>
+      </div>
+
+      <!-- AI Natural Language Bar -->
+      <div class="ai-bar" id="aiBar">
+        <div class="ai-bar-header">
+          <span class="ai-label">✨ Describe your pattern</span>
+          <button class="ai-toggle" id="aiToggle" title="Enable local AI">OFF</button>
+        </div>
+        <div class="ai-body hidden" id="aiBody">
+          <textarea
+            id="aiInput"
+            class="ai-input"
+            placeholder="e.g.: find all emails, phone numbers, or words starting with a capital letter..."
+            rows="2"
+            spellcheck="false"
+          ></textarea>
+          <div class="ai-actions">
+            <button id="aiGenerate" class="ai-generate-btn" disabled>
+              <span class="ai-generate-text">Generate Regex</span>
+              <span class="ai-spinner hidden" id="aiSpinner"></span>
+            </button>
+          </div>
+          <div class="ai-progress hidden" id="aiProgress">
+            <div class="ai-progress-track">
+              <div class="ai-progress-bar" id="aiProgressBar"></div>
+            </div>
+            <span class="ai-progress-text" id="aiProgressText">Preparing model...</span>
+          </div>
+          <div class="ai-error hidden" id="aiError"></div>
+        </div>
+      </div>
+
+      <div class="regex-input-wrapper">
+        <span class="regex-delimiter">/</span>
+        <input
+          type="text"
+          id="regexInput"
+          class="regex-input"
+          placeholder="type your regex here..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Regular expression"
+        >
+        <span class="regex-delimiter">/</span>
+        <input
+          type="text"
+          id="flagsInput"
+          class="flags-input"
+          value="gi"
+          maxlength="6"
+          placeholder="flags"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Regular expression flags"
+        >
+      </div>
+
+      <div class="flags-bar">
+        <span class="flags-title">Flags</span>
+        <div class="flag-toggles">
+          <button class="flag-btn active" data-flag="g" title="Global">g</button>
+          <button class="flag-btn active" data-flag="i" title="Case insensitive">i</button>
+          <button class="flag-btn" data-flag="m" title="Multiline">m</button>
+          <button class="flag-btn" data-flag="s" title="Dotall">s</button>
+          <button class="flag-btn" data-flag="u" title="Unicode">u</button>
+        </div>
+      </div>
+
+      <div class="quick-patterns">
+        <span class="section-label">Quick Patterns</span>
+        <div class="pattern-grid" id="patternGrid"></div>
+      </div>
+    </section>
+
+    <!-- Right column: Test & Results -->
+    <section class="panel panel--test" aria-label="Test Zone">
+      <div class="panel-header">
+        <span class="panel-label">02 — Test</span>
+        <span class="match-counter" id="matchCounter">0 matches</span>
+      </div>
+
+      <div class="test-area-wrapper">
+        <div class="test-display" id="testDisplay" aria-hidden="true"></div>
+        <textarea
+          id="testInput"
+          class="test-input"
+          placeholder="Paste or type text here to test your regular expression..."
+          spellcheck="false"
+          aria-label="Test text"
+        >Support email is admin@example.com and sales is sales@company.co
+
+Visit https://www.example.com or http://docs.test.org/api/v2
+
+Phone: +1-555-123-4567
+Server IP: 192.168.1.100
+Date: 2026-05-15
+Primary color: #00FFD0
+Zip code: 10001</textarea>
+      </div>
+
+      <div class="results-strip">
+        <div class="panel-header">
+          <span class="panel-label">03 — Matches</span>
+        </div>
+        <ul class="match-list" id="matchList">
+          <li class="match-empty">Matches will appear here</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span class="footer-text">RegexFocus — JavaScript RegExp Engine</span>
+  </footer>
+
+  <script type="module" src="index.js"></script>
+</body>
+</html>
